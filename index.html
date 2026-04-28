@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Livro Caixa - Nome da Empresa 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Dashboard Financeiro</p>
+        <h1>LIVRO CAIXA - NOME DA EMPRESA 01</h1>
+      </div>
+      <div class="topbar-badge" id="headerMonth">Janeiro de 2026</div>
+    </header>
+
+    <section class="summary-grid" aria-label="Resumo do livro caixa">
+      <article class="summary-card">
+        <div class="card-icon">R$</div>
+        <div>
+          <span>Saldo</span>
+          <strong id="saldoCard">R$ 0,00</strong>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-icon">+</div>
+        <div>
+          <span>Entradas</span>
+          <strong id="entradasCard">R$ 0,00</strong>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-icon">-</div>
+        <div>
+          <span>Saídas</span>
+          <strong id="saidasCard">R$ 0,00</strong>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-icon">M</div>
+        <div>
+          <span>Mês</span>
+          <strong id="mesCard">Janeiro de 2026</strong>
+        </div>
+      </article>
+    </section>
+
+    <main class="content-grid">
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <p class="eyebrow">Lançamento Manual</p>
+          <h2>Novo Lançamento</h2>
+        </div>
+
+        <form id="entryForm" class="entry-form">
+          <label class="field-card">
+            <span>Fluxo</span>
+            <select id="flow" name="flow" required>
+              <option value="Entrada">Entrada</option>
+              <option value="Saída">Saída</option>
+            </select>
+          </label>
+
+          <label class="field-card date-field">
+            <span>Data</span>
+            <input id="date" name="date" type="date" required>
+          </label>
+
+          <label class="field-card full">
+            <span>Histórico</span>
+            <input id="history" name="history" type="text" maxlength="160" placeholder="Descreva o lançamento" required>
+          </label>
+
+          <label class="field-card full select-field">
+            <span>Categoria</span>
+            <select id="category" name="category" required></select>
+          </label>
+
+          <label class="field-card full select-field">
+            <span>Subcategoria</span>
+            <select id="subcategory" name="subcategory" required></select>
+          </label>
+
+          <label class="field-card full">
+            <span>Valor</span>
+            <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required>
+          </label>
+
+          <button type="submit" class="primary-button">Adicionar</button>
+        </form>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="panel-header panel-header-inline">
+          <div>
+            <p class="eyebrow">Movimentações</p>
+            <h2 id="tableTitle">Lançamentos Registros - Janeiro de 2026</h2>
+          </div>
+          <span class="record-badge" id="recordCount">0 registros</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>DATA</th>
+                <th>HISTÓRICO</th>
+                <th>CATEGORIA</th>
+                <th>SUBCATEGORIA</th>
+                <th>ENTRADA</th>
+                <th>SAÍDA</th>
+                <th>SALDO</th>
+                <th>AÇÕES</th>
+              </tr>
+            </thead>
+            <tbody id="entriesTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
